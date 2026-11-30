@@ -39,7 +39,7 @@ public class ColaboradorController {
 
         colaboradorService.agregar(
                 idCancion,
-                datos.idArtista(),
+                datos.nombreUsuario(),
                 authentication.getName()
         );
 
@@ -63,4 +63,3 @@ public class ColaboradorController {
         return ResponseEntity.noContent().build();
     }
 }
-

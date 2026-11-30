@@ -1,10 +1,11 @@
 package com.thepower.thepower.dto;
 
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 public record AgregarColaboradorDTO(
-        @NotNull
-        @Positive
-        Integer idArtista
+        @NotBlank
+        @Size(max = 25)
+        String nombreUsuario
 ) {}
+

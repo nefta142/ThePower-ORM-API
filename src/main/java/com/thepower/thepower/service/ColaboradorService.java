@@ -2,8 +2,8 @@ package com.thepower.thepower.service;
 
 import com.thepower.thepower.dto.ColaboradorRespuestaDTO;
 
-import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -56,6 +56,27 @@ public class ColaboradorService {
             throw new ResponseStatusException(
                     HttpStatus.UNAUTHORIZED,
                     "Sesión no válida"
+            );
+        }
+    }
+
+    private int obtenerArtistaPorNombre(String nombreUsuario) {
+        try {
+            return jdbcTemplate.queryForObject(
+                    """
+                    SELECT a.id_usuario
+                    FROM artista a
+                    JOIN usuario u
+                        ON a.id_usuario = u.id_usuario
+                    WHERE u.nombre_user = ?
+                    """,
+                    Integer.class,
+                    nombreUsuario.trim()
+            );
+        } catch (EmptyResultDataAccessException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No existe un artista con ese nombre de usuario"
             );
         }
     }
@@ -138,28 +159,13 @@ public class ColaboradorService {
     @Transactional
     public void agregar(
             int idCancion,
-            int idArtista,
+            String nombreUsuario,
             String email) {
 
         bloquearCancion(idCancion);
         comprobarPermisos(idCancion, email);
 
-        Integer existeArtista = jdbcTemplate.queryForObject(
-                """
-                SELECT COUNT(*)
-                FROM artista
-                WHERE id_usuario = ?
-                """,
-                Integer.class,
-                idArtista
-        );
-
-        if (existeArtista == null || existeArtista == 0) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "El artista no existe"
-            );
-        }
+        int idArtista = obtenerArtistaPorNombre(nombreUsuario);
 
         if (esColaborador(idCancion, idArtista)) {
             throw new ResponseStatusException(
@@ -231,4 +237,3 @@ public class ColaboradorService {
         );
     }
 }
-
