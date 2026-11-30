@@ -1,6 +1,7 @@
 package com.thepower.thepower.repository;
 
 import com.thepower.thepower.entity.Cancion;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -32,5 +33,13 @@ public interface CancionRepository
             @Param("texto") String texto,
             @Param("genero") Integer genero
     );
-}
 
+    @Query("""
+        SELECT c.idCancion, COUNT(r)
+        FROM Cancion c
+        JOIN c.reproducciones r
+        GROUP BY c.idCancion
+        ORDER BY COUNT(r) DESC, c.idCancion ASC
+    """)
+    List<Object[]> obtenerRankingReproducciones();
+}
