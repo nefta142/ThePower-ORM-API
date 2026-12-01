@@ -8,19 +8,19 @@ The Power es una aplicación de música desarrollada con React y Vite, Spring Bo
 
 ### 2.1. Entidad–Relación
 
-![Diagrama E/R](documentacion/modelo_er.png)
+![Diagrama E/R](documentacion/Modelo_Entidad_Relación.png)
 
 El sistema relaciona usuarios, artistas, canciones y géneros. Un género agrupa múltiples canciones; un artista puede colaborar en varias canciones y una canción puede tener varios artistas.
 
 ### 2.2. UML
 
-![Diagrama UML](documentacion/modelo_uml.png)
+![Diagrama UML](documentacion/Modelo_UML.png)
 
 
 
 ### 2.3. Modelo relacional
 
-![Modelo relacional](documentacion/modelo_relacional.png)
+![Modelo relacional](documentacion/Modelo_Relacional.png)
 
 
 
@@ -28,9 +28,9 @@ El sistema relaciona usuarios, artistas, canciones y géneros. Un género agrupa
 
 Las clases JPA están mapeadas con `@Entity`; la herencia `JOINED` relaciona Usuario y Artista. Cancion utiliza `@ManyToOne` para el género, mientras que `Colaboracion` utiliza una clave compuesta con `@IdClass`. Los repositorios utilizan `JpaRepository`; determinadas operaciones de gestión utilizan además `JdbcTemplate`.
 
-## 5. API y pruebas
+## 4. API y pruebas
 
-Con PostMan podemos realizar las siguentes pruebas sobre la API 
+Con PostMan podemos realizar las siguentes pruebas sobre la API también están explicadas en el manula de usuario.
 
 | Método | Ruta | Uso |
 |---|---|---|
@@ -47,12 +47,7 @@ Con PostMan podemos realizar las siguentes pruebas sobre la API
 | GET / POST | `/api/canciones/{id}/colaboradores` | Consultar y añadir colaboradores |
 | DELETE | `/api/canciones/{id}/colaboradores/{idArtista}` | Retirar colaborador |
 
-## 6. Instalación y ejecución
+## 5. Documentos de uso
 
-Haremos in git clone importaremos la base datos adjuantada en este repositorio y ejecutaremos la app desde intelIJ 
-
-
-## 7. Documentos de uso
-
-- [Manual de instalación](documentacion/Manual_de_instalacion_The_Power.pdf)
-- [Manual de usuario](documentacion/Manual_de_usuario_The_Power.pdf)
+- [Manual de instalación](documentacion/Manual_de_Instalación_Neftalí_de_Jesús_Espino_Rodríguez.pdf)
+- [Manual de usuario](documentacion/Manual_de_Usuario_Neftalí_de_Jesús_Espino_Rodríguez.pdf)
