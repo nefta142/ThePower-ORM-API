@@ -26,28 +26,36 @@ git
 
 ## 3. ORM y acceso a datos
 
-Las clases JPA están mapeadas con `@Entity`; la herencia `JOINED` relaciona Usuario y Artista. Cancion utiliza `@ManyToOne` para el género, mientras que `Colaboracion` utiliza una clave compuesta con `@IdClass`. Los repositorios utilizan `JpaRepository`; determinadas operaciones de gestión utilizan además `JdbcTemplate`.
+## Clases de entidad y relaciones mapeadas
 
-## 4. API y pruebas
+La aplicación **The Power** utiliza **Spring Data JPA y Hibernate** para gestionar las entidades y sus relaciones con la base de datos MariaDB.
 
-Con PostMan podemos realizar las siguentes pruebas sobre la API también están explicadas en el manula de usuario.
+### Entidades
 
-| Método | Ruta | Uso |
-|---|---|---|
-| GET | `/api/generos` | Catálogo de géneros |
-| GET | `/api/canciones?texto=...&genero=...` | Listado, búsqueda y filtros |
-| POST | `/api/usuarios/registro` | Registro |
-| POST | `/api/usuarios/login` | Inicio de sesión |
-| GET / PUT / DELETE | `/api/usuarios/me` | Gestión de la cuenta |
-| POST | `/api/usuarios/me/avatar` | Avatar |
-| PUT | `/api/usuarios/me/contrasena` | Contraseña |
-| POST | `/api/canciones` | Publicar canción |
-| PUT / DELETE | `/api/canciones/{id}` | Gestionar canción |
-| GET | `/api/artistas/{id}/canciones` | Canciones de artista |
-| GET / POST | `/api/canciones/{id}/colaboradores` | Consultar y añadir colaboradores |
-| DELETE | `/api/canciones/{id}/colaboradores/{idArtista}` | Retirar colaborador |
+| Entidad | Descripción |
+|---|---|
+| `Usuario` | Almacena los datos de los usuarios registrados. |
+| `Artista` | Representa a los usuarios que publican canciones. |
+| `Cancion` | Almacena la información de las canciones, incluyendo título, audio y portada. |
+| `Genero` | Contiene los géneros musicales, gestionados mediante CRUD. |
+| `Favorito` | Registra las canciones favoritas de cada usuario. |
+| `Colaboracion` | Relaciona los artistas que participan en una canción. |
+| `Reproduccion` | Registra individualmente las reproducciones de las canciones. |
 
-## 5. Documentos de uso
+### Relaciones mapeadas
+
+- **Usuario – Artista:** herencia mediante `@Inheritance(strategy = JOINED)`.
+- **Canción – Género:** relación `@ManyToOne`. Cada canción pertenece a un género.
+- **Usuario – Canción (Favoritos):** relación muchos a muchos mediante la entidad `Favorito`.
+- **Artista – Canción (Colaboraciones):** relación muchos a muchos mediante la entidad `Colaboracion`.
+- **Usuario – Reproducción:** relación `@ManyToOne`. Cada reproducción pertenece a un usuario.
+- **Canción – Reproducción:** relación `@ManyToOne`. Cada reproducción corresponde a una canción.
+
+Las entidades `Favorito` y `Colaboracion` utilizan **claves primarias compuestas** mediante `@IdClass`.
+
+Las relaciones se gestionan mediante anotaciones JPA como `@Entity`, `@Id`, `@ManyToOne`, `@OneToMany` y `@JoinColumn`.
+
+## 4. Documentos de uso
 
 - [Manual de instalación](documentacion/Manual_de_Instalación_Neftalí_de_Jesús_Espino_Rodríguez.pdf)
 - [Manual de usuario](documentacion/Manual_de_Usuario_Neftalí_de_Jesús_Espino_Rodríguez.pdf)
