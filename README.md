@@ -16,8 +16,6 @@ El sistema relaciona usuarios, artistas, canciones y géneros. Un género agrupa
 
 ![Diagrama UML](documentacion/Modelo_UML.png)
 
-
-git 
 ### 2.3. Modelo relacional
 
 ![Modelo relacional](documentacion/Modelo_Relacional.png)

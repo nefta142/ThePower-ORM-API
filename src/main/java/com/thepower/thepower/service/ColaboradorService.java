@@ -236,4 +236,56 @@ public class ColaboradorService {
                 idArtista
         );
     }
+    @Transactional
+    public void modificar(
+            int idCancion,
+            int idArtista,
+            String nombreUsuario,
+            String email) {
+
+        bloquearCancion(idCancion);
+        comprobarPermisos(idCancion, email);
+
+        if (!esColaborador(idCancion, idArtista)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "El colaborador no existe en esta canción"
+            );
+        }
+
+        int nuevoIdArtista =
+                obtenerArtistaPorNombre(nombreUsuario);
+
+        if (idArtista == nuevoIdArtista) {
+            return;
+        }
+
+        if (esColaborador(idCancion, nuevoIdArtista)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "El artista ya participa en esta canción"
+            );
+        }
+
+        try {
+            jdbcTemplate.update(
+                    """
+                    UPDATE colaboracion
+                    SET id_usuario = ?
+                    WHERE id_cancion = ?
+                    AND id_usuario = ?
+                    """,
+                    nuevoIdArtista,
+                    idCancion,
+                    idArtista
+            );
+
+        } catch (DuplicateKeyException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "El artista ya participa en esta canción",
+                    e
+            );
+        }
+    }
 }

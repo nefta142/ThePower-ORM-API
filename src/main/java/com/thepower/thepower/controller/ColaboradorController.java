@@ -48,6 +48,23 @@ public class ColaboradorController {
                 .build();
     }
 
+    @PutMapping("/{idArtista}")
+    public ResponseEntity<Void> modificar(
+            @PathVariable int idCancion,
+            @PathVariable int idArtista,
+            @Valid @RequestBody AgregarColaboradorDTO datos,
+            Authentication authentication) {
+
+        colaboradorService.modificar(
+                idCancion,
+                idArtista,
+                datos.nombreUsuario(),
+                authentication.getName()
+        );
+
+        return ResponseEntity.noContent().build();
+    }
+
     @DeleteMapping("/{idArtista}")
     public ResponseEntity<Void> eliminar(
             @PathVariable int idCancion,
